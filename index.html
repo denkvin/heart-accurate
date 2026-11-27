@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Сердце из слов</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background-color: #0b0b0f;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .heart-container {
+      position: relative;
+      width: 600px;
+      height: 600px;
+      animation: beat 1.5s infinite ease-in-out;
+    }
+    .love-word {
+      position: absolute;
+      color: #ff3366;
+      font-size: 13px;
+      font-weight: bold;
+      white-space: nowrap;
+      transform: translate(-50%, -50%);
+      text-shadow: 0 0 8px rgba(255, 51, 102, 0.8);
+      user-select: none;
+    }
+    .center-text {
+      position: absolute;
+      top: 48%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: bold;
+      text-align: center;
+      text-shadow: 0 0 15px #ff3366, 0 0 30px #ff3366;
+    }
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="heart-container" id="heart">
+  <div class="center-text">Я люблю тебя ❤️</div>
+</div>
+
+<script>
+  const phrases = [
+    "Я люблю тебя", "I love you", "Te amo", "Je t'aime", "Ich liebe dich",
+    "Ti amo", "Eu te amo", "愛してる", "사랑해", "我爱你",
+    "أحبك", "Σ'αγαπώ", "Kocham Cię", "Ik hou van jou", "Jag älskar dig",
+    "Seni seviyorum", "मैं तुमसे प्यार करता हूँ", "Te iubesc", "Miluji tě", "Szeretlek",
+    "Мен сені сүйемін", "Я цябе кахаю", "Волим те", "S'agapo", "Ani ohev otach"
+  ];
+
+  const container = document.getElementById('heart');
+  const totalPoints = 50; // Количество надписей по контуру
+
+  for (let i = 0; i < totalPoints; i++) {
+    const t = (Math.PI * 2 * i) / totalPoints;
+    
+    // Математическая формула сердца
+    const x = 16 * Math.pow(Math.sin(t), 3);
+    const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+
+    const span = document.createElement('span');
+    span.className = 'love-word';
+    span.innerText = phrases[i % phrases.length];
+
+    // Масштабирование и центрирование внутри блока 600x600
+    span.style.left = `${300 + x * 14}px`;
+    span.style.top = `${280 + y * 14}px`;
+
+    container.appendChild(span);
+  }
+</script>
+
+</body>
+</html>
